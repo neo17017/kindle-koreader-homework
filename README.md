@@ -10,6 +10,67 @@
 
 ---
 
+## 小白快速开始（只想赶紧用起来，看这段就够）
+
+不用懂代码，跟着做 3 步。目标是：找一台**常开的电脑或 NAS** 当"服务器"，把作业写进去，Kindle 就能看到。
+
+### 第 1 步：下载这个项目
+
+在这个页面点右上角绿色 **Code** → **Download ZIP** → 解压，得到一个文件夹（里面有 `app.py` 等文件）。
+
+### 第 2 步：把服务跑起来（二选一）
+
+**① 你有 NAS / 会装 Docker（推荐，最省心）**
+
+- 在 NAS 的 Docker 应用里新建"Compose / 容器编排"项目
+- 把下面这段贴进去（端口 `8000` 一般不用改）：
+
+```yaml
+services:
+  homework:
+    image: python:3.12-slim
+    container_name: homework
+    command: ["python3", "-u", "/app/app.py", "--port", "8000", "--host", "0.0.0.0"]
+    ports: ["8000:8000"]
+    volumes: ["./homework:/app"]
+    environment: ["PYTHONUNBUFFERED=1", "PYTHONPATH=/app"]
+    restart: unless-stopped
+```
+
+- 把解压出来的 `app.py`、`sitecustomize.py` 放进项目目录里的 `homework` 子文件夹
+- 点"启动 / 部署"，等它跑起来（状态显示 running）
+
+**② 你只有一台 Windows / Mac 电脑**
+
+- 先装 Python 3（https://www.python.org/downloads/ ，安装时勾选"Add Python to PATH"）
+- 打开终端，进入解压目录，运行：
+
+```sh
+python3 app.py --port 8000 --data ./data
+```
+
+> 这个窗口别关，关了服务就停。电脑要一直开着，Kindle 才能随时看到作业。
+
+### 第 3 步：手机录作业，Kindle 看作业
+
+- **这台服务器是什么网址？** 就是它在本局域网的 IP。Windows 上命令行输入 `ipconfig` 找"IPv4 地址"（形如 `192.168.1.10`）；NAS 一般在管理页能看到。下称 `服务器IP`。
+- **手机录入**：浏览器打开 `http://服务器IP:8000/edit/今天`，比如 `http://192.168.1.10:8000/edit/2026-12-13`，在"待办作业"框里一行写一条，保存。
+- **先验证服务 okay**：浏览器打开 `http://服务器IP:8000/hw/`，能看到 `D|...` 开头的文字就成功了。
+- **Kindle 上**：
+  1. 确认 Kindle 已越狱并装了 KOReader（这一步网上搜"Kindle 越狱 + KOReader 安装"，按机型教程做）
+  2. 把解压包里的 `koreader/homework.koplugin/` 整个文件夹拷到 Kindle 的 `koreader/plugins/` 下
+  3. 把 `koreader/homework.conf.example` 拷到 Kindle 根目录，改名 `homework.conf`，用文本编辑器打开，把里面的地址改成：
+     ```
+     server = http://服务器IP:8000
+     ```
+  4. 重启 KOReader → 顶部菜单 → 工具 → 作业清单，就能看到作业了，点一下即勾选
+
+搞不定某一步？往下看对应章节的详细说明，或翻到"常见问题"。
+
+> 三个最容易踩的坑：① 手机、Kindle、服务器要在**同一个 WiFi 局域网**；② `homework.conf` 里的 IP 要填**服务器的 IP**，不是 Kindle 自己的；③ 服务器窗口/容器要一直开着。
+
+---
+
 ## 它能做什么
 
 Kindle 页面底部三个按钮：
