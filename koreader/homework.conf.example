@@ -1,0 +1,19 @@
+# 把这个文件拷到 Kindle 根目录，重命名为 homework.conf
+# server 改成你的服务端地址（电脑或 NAS 的局域网 IP）
+
+server = http://YOUR_NAS_IP:8000
+
+# 休眠时屏幕正中的「休眠中」方框怎么处理：
+#   off    不显示任何东西，屏幕就停在作业页
+#   bottom 保留提示，但缩成一条横幅，停在按钮上方（默认）
+#   keep   完全不动 KOReader 原有的休眠屏设置
+sleep_box = bottom
+
+# 横幅距屏幕底部的百分比（0=最贴底，50=正中）
+sleep_box_position = 9
+
+# 字号上限（点）。0=自动铺满；平时用插件「管理」面板改，会自动写回这里。
+font_max = 32
+
+# 字体名，留空=NotoSansCJKsc-Regular
+# font_face = NotoSansCJKsc-Regular

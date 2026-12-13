@@ -1,0 +1,22 @@
+# 极空间 Compose 部署配置
+#
+# 关键：极空间 Compose 不接受手写的绝对路径（会报 invalid volume path）。
+# 必须在界面上把「存储位置」选成  团队空间 / docker
+# 然后这里用相对路径 ./homework ，极空间会自动换成真实路径。
+#
+# 真实路径形如 /tmp/zfsv3/nvme12/<手机号>/data/public/docker/homework，
+# 每个存储池都不一样，所以不要自己写死。
+
+services:
+  homework:
+    image: python:3.12-slim
+    container_name: homework
+    command: ["python3", "-u", "/app/app.py", "--port", "8000", "--host", "0.0.0.0"]
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./homework:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app
+    restart: unless-stopped
